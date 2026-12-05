@@ -20,12 +20,12 @@ jobs:
           goarch: arm
           goarm: "7"
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
     - name: Get the version from the release tag
       run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-    - uses: wangyoucao577/go-release-action@v1
+    - uses: wangyoucao577/go-release-action@279495102627de7960cbc33434ab01a12bae144b # v1.55
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         goos: ${{ matrix.goos }}
@@ -46,13 +46,13 @@ jobs:
       contents: read
       packages: write # push the images to ghcr.io
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
     - name: Get the version from the release tag
       run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-    - uses: docker/setup-qemu-action@v4
-    - uses: VaultVulp/gp-docker-action@1.6.0
+    - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+    - uses: VaultVulp/gp-docker-action@3c0a6ca5c66e31614579048b57259114fb69ac28 # 1.6.0
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         image-name: app
@@ -60,7 +60,7 @@ jobs:
         extract-git-tag: true
         # one word: the action drops custom-args containing spaces
         custom-args: --build-arg=VERSION=${{ env.VERSION }}
-    - uses: VaultVulp/gp-docker-action@1.6.0
+    - uses: VaultVulp/gp-docker-action@3c0a6ca5c66e31614579048b57259114fb69ac28 # 1.6.0
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         image-name: sync

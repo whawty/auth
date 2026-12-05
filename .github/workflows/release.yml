@@ -2,10 +2,15 @@ on:
   release:
     types: [created]
 
+permissions:
+  contents: read
+
 jobs:
   releases-matrix:
     name: Release Go Binary
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # upload the binaries to the release
     strategy:
       matrix:
         goos: [linux]
@@ -16,6 +21,8 @@ jobs:
           goarm: "7"
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Get the version from the release tag
       run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
     - uses: wangyoucao577/go-release-action@v1
@@ -24,6 +31,7 @@ jobs:
         goos: ${{ matrix.goos }}
         goarch: ${{ matrix.goarch }}
         goarm: ${{ matrix.goarm }}
+        goversion: '1.27'
         project_path: "./cmd/whawty-auth"
         binary_name: "whawty-auth"
         pre_command: export CGO_ENABLED=0
@@ -34,8 +42,13 @@ jobs:
   docker:
     name: Build and Publish Docker Image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # push the images to ghcr.io
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Get the version from the release tag
       run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
     - uses: docker/setup-qemu-action@v4

@@ -1,6 +1,6 @@
 module github.com/whawty/auth
 
-go 1.26.0
+go 1.27.0
 
 require (
 	github.com/coreos/go-systemd v0.0.0-20191104093116-d3cd4ed1dbcf
@@ -8,9 +8,9 @@ require (
 	github.com/gosuri/uitable v0.0.4
 	github.com/howeyc/gopass v0.0.0-20210920133722-c8aef6fb66ef
 	github.com/nbutton23/zxcvbn-go v0.0.0-20210217022336-fa2cb2858354
-	github.com/spreadspace/tlsconfig v0.0.0-20251011122609-f3ec9d371c57
+	github.com/spreadspace/tlsconfig v0.0.0-20261205202132-e54ee7c2f77b
 	github.com/urfave/cli v1.22.17
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	gopkg.in/spreadspace/scryptauth.v2 v2.0.0-20160119001838-d2c0fcba7783
 	gopkg.in/yaml.v3 v3.0.1
 )

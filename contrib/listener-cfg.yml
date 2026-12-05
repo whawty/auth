@@ -9,6 +9,8 @@ https:
   ## will be at /auth/admin/ (see contrib/nginx-shared-vhost for reverse proxy examples)
   # base-path: /auth
   tls:
+    ## the certificate may also use a (post-quantum) ML-DSA key, this only works with TLSv1.3
+    ## and only with clients which support it, which most browsers don't do yet.
     certificate: "/path/to/server-crt.pem"
     certificate-key:  "/path/to/server-key.pem"
     min-protocol-version: "TLSv1.2"
@@ -40,12 +42,19 @@ https:
     - TLS_AES_256_GCM_SHA384
     - TLS_CHACHA20_POLY1305_SHA256
     prefer-server-ciphers: true
+    ## If ecdh-curves is not set the defaults of Go are used. They include the hybrid
+    ## post-quantum key exchanges X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024.
+    ## Once it is set only the listed ones are used, so make sure to include at least one
+    ## of these. MLKEM1024 is not a hybrid and is only used if the peer lists it as well.
     # ecdh-curves:
+    # - X25519MLKEM768
+    # - SecP256r1MLKEM768
+    # - SecP384r1MLKEM1024
+    # - MLKEM1024
+    # - x25519
     # - secp256r1
     # - secp384r1
     # - secp521r1
-    # - x25519
-    # - X25519MLKEM768
     # session-tickets: true
     # session-ticket-key: "b947e39f50e20351bdd81046e20fff7948d359a3aec391719d60645c5972cc77"
 ldap:
